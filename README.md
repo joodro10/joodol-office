@@ -59,6 +59,21 @@ git push origin main:main main:gh-pages
 ```
 
 - 방 키는 `trial`, `event`, `blog`, `career`, `memo` 5개이며 탭·핀과 1:1로 연결됩니다.
+
+## 캠퍼스 일러스트와 핀 좌표 (2026-11-29 갱신)
+
+- 지도 그림은 `index.html`의 `img src="data:image/jpeg;base64,…"`에 직접 들어 있습니다(외부 파일 아님). 원본은 워크스페이스 `downloads/joodol-office-campus.png`이고, 1080×1080 JPEG q90으로 줄여 base64로 넣었습니다.
+- 그림을 바꾸면 핀 좌표(`.pin`의 `style="left:…%;top:…%"`)도 함께 다시 맞춰야 합니다. 아래는 현재 그림 기준 위치입니다.
+
+| 방 키 | 라벨 | left | top | 구역 |
+| --- | --- | --- | --- | --- |
+| `event` | 🎁 이벤트실 | 86% | 26% | 우상단 대시보드 상황실 |
+| `memo` | 📝 메모·마감 | 50% | 27% | 상단 유리 회의실 |
+| `blog` | ✍️ 블로그실 | 23% | 49% | 좌측 iMac 워크스테이션 |
+| `trial` | 🛍️ 체험단실 | 84% | 57% | 우측 물류·검수 존 |
+| `career` | ☕ 카페·커리어 | 20% | 68% | 좌하단 에스프레소 바 |
+
+- 좌표는 카드 안 지도 영역(정사각형) 기준 백분율이며, 핀 중심이 그 지점에 오도록 `translate(-50%,-50%)`로 그려집니다. 글자 폭 때문에 핀 폭은 약 20~26%이므로, 같은 높이의 핀은 좌우로 30% 이상 떨어뜨려 겹치지 않게 둡니다.
 - `tone`은 `red` `amber` `blue` `green` `gray` `yellow` 중 하나입니다.
 - `summaryChips.tone`은 `normal` `red` `blue` 중 하나입니다.
 
