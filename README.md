@@ -15,20 +15,36 @@ GitHub Pages로 서빙되며, 화면 내용은 같은 폴더의 `data.json` 하�
 ## 갱신 방법 (정기 작업에서)
 
 1. `data.json`만 수정합니다. (`updatedAt`을 ISO 8601 +09:00 형식으로 갱신)
-2. 커밋 후 `main`에 push하면 30~60초 뒤 화면에 반영됩니다.
+2. 커밋 후 push하면 30~60초 뒤 화면에 반영됩니다.
 
 ```bash
 git add data.json && git commit -m "chore: update dashboard data" && git push
 ```
 
+### 브랜치 구성 (중요)
+
+GitHub Pages는 **`gh-pages` 브랜치 루트**를 서빙합니다. `main`이 원본이고 `gh-pages`가 배포본이며,
+이 저장소 체크아웃에는 `git push` 한 번에 두 브랜치가 함께 올라가도록 설정돼 있습니다
+(`remote.origin.push` = `main:main`, `main:gh-pages`).
+새로 클론한 곳에서 push할 때는 두 브랜치를 명시합니다.
+
+```bash
+git push origin main:main main:gh-pages
+```
+
+(Pickle의 GitHub 연결은 GitHub App 설치 토큰이라 Pages 설정을 API로 바꿀 권한이 없어,
+`gh-pages` 브랜치 push로 Pages가 활성화된 상태입니다. GitHub 설정에서 Pages 소스를
+`main` / `(root)`로 바꾸면 `main`만 push해도 됩니다.)
+
 `index.html`의 내장 스냅샷은 네트워크·fetch 실패 시의 예비 데이터입니다.
 장기간 갱신하지 않으면 예비 데이터가 낡으므로, 필요할 때 `index.html`의 `FALLBACK` 블록도 함께 갱신합니다.
+(작성 스크립트: `work/build_office.py` — `data.json`을 읽어 `index.html`을 다시 만듭니다.)
 
 ## data.json 스키마
 
 ```json
 {
-  "updatedAt": "2026-11-29T16:40:00+09:00",
+  "updatedAt": "2026-11-29T16:22:00+09:00",
   "snapshotLabel": "11.29",
   "summaryChips": [{ "text": "가동 5파트", "tone": "normal" }],
   "rooms": {
